@@ -12,9 +12,11 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
+          # The next step pushes the major version tag with this credential.
+          persist-credentials: true
       - name: Release or Update Major Version
         run: |
           MAJOR_VERSION=$(echo "$REF_NAME" | cut -d '.' -f 1)
